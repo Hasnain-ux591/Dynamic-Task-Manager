@@ -1,0 +1,554 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f5f6fc;
+    color: #25243a;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 245px;
+    background: #201d3a;
+    color: white;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    margin-bottom: 45px;
+    color: #fff;
+}
+
+.side-heading {
+    color: #9995b7;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin: 20px 10px 12px;
+}
+
+.sidebar nav {
+    display: grid;
+    gap: 8px;
+}
+
+.nav-link {
+    color: #c8c5dc;
+    text-decoration: none;
+    padding: 13px 12px;
+    border-radius: 9px;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.nav-link:hover, .nav-link.active {
+    background: #51458e;
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 17px 12px;
+    background: #302b50;
+    border-radius: 10px;
+    line-height: 1.8;
+}
+
+.sidebar-bottom small {
+    color: #aaa6c5;
+}
+
+/* Main */
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 35px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.topbar h1 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.topbar p, .section-heading p {
+    color: #85849a;
+    font-size: 13px;
+}
+
+.date-display {
+    color: #7165b5;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Statistics */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat-card, .panel {
+    background: white;
+    border-radius: 13px;
+    box-shadow: 0 4px 20px rgba(30, 25, 70, .04);
+}
+
+.stat-card {
+    padding: 22px;
+    border: 1px solid #eeedf5;
+}
+
+.stat-card span {
+    color: #85849a;
+    font-size: 13px;
+}
+
+.stat-card h2 {
+    font-size: 29px;
+    margin: 12px 0 5px;
+    color: #55499a;
+}
+
+.stat-card small {
+    color: #aaa8b9;
+    font-size: 11px;
+}
+
+/* Panels */
+.panel {
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    font-size: 18px;
+    margin-bottom: 7px;
+}
+
+/* Form */
+#taskForm {
+    display: flex;
+    align-items: end;
+    gap: 13px;
+    flex-wrap: wrap;
+}
+
+.form-group {
+    flex: 1;
+    min-width: 130px;
+}
+
+.form-group.task-title {
+    flex: 2;
+    min-width: 190px;
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #55536b;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e5e3ef;
+    border-radius: 8px;
+    outline: none;
+    background: white;
+    color: #35334b;
+    font-size: 13px;
+}
+
+input:focus, select:focus {
+    border-color: #8172d1;
+    box-shadow: 0 0 0 3px rgba(129, 114, 209, .10);
+}
+
+.primary-btn, .secondary-btn {
+    border: none;
+    border-radius: 8px;
+    padding: 12px 17px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.primary-btn {
+    background: #6556b4;
+    color: white;
+}
+
+.primary-btn:hover {
+    background: #504394;
+}
+
+.secondary-btn {
+    background: #eeedf5;
+    color: #514b70;
+}
+
+.secondary-btn:hover {
+    background: #e1dfed;
+}
+
+/* Task controls */
+.task-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.task-controls input {
+    width: 190px;
+}
+
+.task-controls select {
+    width: 145px;
+}
+
+.task-list {
+    display: grid;
+    gap: 12px;
+}
+
+.task-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 17px;
+    border: 1px solid #eeedf5;
+    border-radius: 10px;
+    background: #fff;
+    transition: .2s;
+}
+
+.task-card:hover {
+    border-color: #c9c2ed;
+    box-shadow: 0 4px 15px rgba(50, 40, 100, .05);
+}
+
+.task-card.dragging {
+    opacity: .45;
+}
+
+.task-card.drag-over {
+    border: 2px dashed #7668c4;
+}
+
+.task-check {
+    width: 18px;
+    height: 18px;
+    accent-color: #6556b4;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.task-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.task-info h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.task-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+}
+
+.task-meta span {
+    font-size: 10px;
+    padding: 5px 8px;
+    border-radius: 20px;
+    background: #f0eff7;
+    color: #69647e;
+}
+
+.category-work {
+    background: #e9f1ff !important;
+    color: #3973c8 !important;
+}
+
+.category-personal {
+    background: #f3eaff !important;
+    color: #8957bd !important;
+}
+
+.category-study {
+    background: #e7f8ef !important;
+    color: #319563 !important;
+}
+
+.priority-high {
+    background: #ffe9e9 !important;
+    color: #d34b4b !important;
+}
+
+.priority-medium {
+    background: #fff3df !important;
+    color: #bb8429 !important;
+}
+
+.priority-low {
+    background: #e8f6ed !important;
+    color: #399365 !important;
+}
+
+.overdue {
+    background: #ffe7e7 !important;
+    color: #d13f3f !important;
+}
+
+.completed .task-info h3 {
+    text-decoration: line-through;
+    color: #aaa8b7;
+}
+
+.completed {
+    background: #fafafd;
+}
+
+.task-actions {
+    display: flex;
+    gap: 7px;
+}
+
+.action-btn {
+    border: none;
+    border-radius: 7px;
+    padding: 8px 10px;
+    cursor: pointer;
+    font-size: 12px;
+    background: #f0eff7;
+    color: #61578e;
+}
+
+.action-btn:hover {
+    background: #e3e0f2;
+}
+
+.delete-btn {
+    color: #d34d58;
+    background: #fff0f0;
+}
+
+.delete-btn:hover {
+    background: #ffe1e1;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 45px 10px;
+    display: none;
+}
+
+.empty-state div {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.empty-state h3 {
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.empty-state p {
+    color: #9996a9;
+    font-size: 13px;
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(24, 20, 48, .55);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    padding: 25px;
+    width: 100%;
+    max-width: 430px;
+    border-radius: 14px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, .15);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.modal-header h2 {
+    font-size: 19px;
+}
+
+.close-btn {
+    border: none;
+    background: none;
+    font-size: 27px;
+    cursor: pointer;
+    color: #777;
+}
+
+#editForm label {
+    margin-top: 13px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #taskForm {
+        align-items: stretch;
+    }
+}
+
+@media (max-width: 700px) {
+    .app {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .logo {
+        margin-bottom: 15px;
+    }
+
+    .sidebar nav {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .side-heading {
+        margin-top: 13px;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .main-content {
+        padding: 20px 15px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .task-controls {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .task-controls input, .task-controls select {
+        flex: 1;
+        min-width: 130px;
+    }
+
+    .task-card {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .task-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
+
+@media (max-width: 430px) {
+    .stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-card h2 {
+        font-size: 23px;
+    }
+
+    .form-group, .form-group.task-title {
+        flex-basis: 100%;
+    }
+
+    #taskForm .primary-btn {
+        width: 100%;
+    }
+}

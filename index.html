@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Productivity Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+    <aside class="sidebar">
+        <div class="logo">✦ TaskFlow</div>
+
+        <p class="side-heading">MENU</p>
+        <nav>
+            <a href="#" class="nav-link active" data-filter="all">▦ All Tasks</a>
+            <a href="#" class="nav-link" data-filter="active">◷ Active Tasks</a>
+            <a href="#" class="nav-link" data-filter="completed">✓ Completed</a>
+        </nav>
+
+        <p class="side-heading">CATEGORIES</p>
+        <nav>
+            <a href="#" class="nav-link category-link" data-category="Work">🔵 Work</a>
+            <a href="#" class="nav-link category-link" data-category="Personal">🟣 Personal</a>
+            <a href="#" class="nav-link category-link" data-category="Study">🟢 Study</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Stay organized.</p>
+            <small>Make every day productive!</small>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <h1>Productivity Dashboard</h1>
+                <p>Manage your tasks and achieve your goals.</p>
+            </div>
+            <div class="date-display" id="todayDate"></div>
+        </header>
+
+        <section class="stats">
+            <div class="stat-card">
+                <span>Total Tasks</span>
+                <h2 id="totalTasks">0</h2>
+                <small>All your tasks</small>
+            </div>
+            <div class="stat-card">
+                <span>In Progress</span>
+                <h2 id="activeTasks">0</h2>
+                <small>Tasks remaining</small>
+            </div>
+            <div class="stat-card">
+                <span>Completed</span>
+                <h2 id="completedTasks">0</h2>
+                <small>Successfully done</small>
+            </div>
+            <div class="stat-card">
+                <span>Productivity</span>
+                <h2 id="productivity">0%</h2>
+                <small>Completion rate</small>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <h2>Add New Task</h2>
+                    <p>Create a task and keep track of your work.</p>
+                </div>
+            </div>
+
+            <form id="taskForm">
+                <div class="form-group task-title">
+                    <label for="taskTitle">Task Title</label>
+                    <input type="text" id="taskTitle" placeholder="Enter task title..." required maxlength="100">
+                </div>
+
+                <div class="form-group">
+                    <label for="taskCategory">Category</label>
+                    <select id="taskCategory">
+                        <option value="Work">Work</option>
+                        <option value="Personal">Personal</option>
+                        <option value="Study">Study</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="taskPriority">Priority</label>
+                    <select id="taskPriority">
+                        <option value="Low">Low</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="taskDate">Due Date</label>
+                    <input type="date" id="taskDate">
+                </div>
+
+                <button type="submit" class="primary-btn">+ Add Task</button>
+            </form>
+        </section>
+
+        <section class="panel task-panel">
+            <div class="section-heading">
+                <div>
+                    <h2 id="listTitle">All Tasks</h2>
+                    <p>Organize, edit and complete your tasks.</p>
+                </div>
+                <div class="task-controls">
+                    <input type="search" id="searchInput" placeholder="Search tasks...">
+                    <select id="sortFilter">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="priority">Priority</option>
+                        <option value="date">Due Date</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="taskList" class="task-list"></div>
+            <div id="emptyState" class="empty-state">
+                <div>📝</div>
+                <h3>No tasks found</h3>
+                <p>Add a new task to get started.</p>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- Edit Task Modal -->
+<div class="modal" id="editModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Edit Task</h2>
+            <button type="button" class="close-btn" id="closeModal">×</button>
+        </div>
+
+        <form id="editForm">
+            <label for="editTitle">Task Title</label>
+            <input type="text" id="editTitle" required maxlength="100">
+
+            <label for="editCategory">Category</label>
+            <select id="editCategory">
+                <option value="Work">Work</option>
+                <option value="Personal">Personal</option>
+                <option value="Study">Study</option>
+            </select>
+
+            <label for="editPriority">Priority</label>
+            <select id="editPriority">
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+            </select>
+
+            <label for="editDate">Due Date</label>
+            <input type="date" id="editDate">
+
+            <div class="modal-actions">
+                <button type="button" class="secondary-btn" id="cancelEdit">Cancel</button>
+                <button type="submit" class="primary-btn">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
